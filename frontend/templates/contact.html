@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Prem Singh Dev | CodeSentinel</title>
+
+  <!-- 🌐 SEO + Meta -->
+  <meta name="description" content="Get in touch with Prem Singh Dev, creator of CodeSentinel — an AI-powered code evaluation and feedback platform." />
+  <meta property="og:title" content="Contact — CodeSentinel | Prem Singh Dev" />
+  <meta property="og:description" content="Reach out to Prem Singh Dev for collaborations, hiring, or project discussions." />
+  <meta property="og:image" content="{{ url_for('static', filename='images/logo.png') }}" />
+  <meta name="author" content="Prem Singh Dev" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .reveal { opacity: 0; transform: translateY(18px) scale(0.98); transition: all 700ms cubic-bezier(.2,.9,.2,1); }
+    .reveal.show { opacity: 1; transform: none; }
+    .card-glow { box-shadow: 0 6px 30px rgba(53, 211, 178, 0.08), inset 0 -2px 12px rgba(0,0,0,0.03); }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- ✅ HEADER -->
+  <header class="w-full bg-gradient-to-r from-indigo-600 via-teal-400 to-cyan-500 text-white shadow sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="CodeSentinel logo" class="h-12 w-12 rounded-full object-cover border-2 border-white/30">
+        <div>
+          <div class="font-semibold text-lg">CodeSentinel</div>
+          <div class="text-xs opacity-90">Platform Secure Distributed Code Execution Infrastructure • Prem Singh Dev</div>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex gap-6 items-center font-medium">
+        <a href="{{ url_for('index') }}" class="hover:underline">Home</a>
+        <a href="{{ url_for('about') }}" class="hover:underline">About</a>
+        <a href="{{ url_for('contact') }}" class="underline font-semibold">Contact</a>
+        <a href="{{ url_for('privacy') }}" class="hover:underline">Privacy</a>
+        <a href="https://github.com/premdev1234" target="_blank" class="ml-3 px-3 py-2 bg-white/10 rounded-md hover:bg-white/20 transition">GitHub</a>
+      </nav>
+
+      <!-- Mobile Nav Button -->
+      <div class="md:hidden">
+        <button id="menuToggle" class="px-3 py-2 rounded bg-white/10 hover:bg-white/20">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden flex-col bg-white text-slate-800 md:hidden shadow-md">
+      <a href="{{ url_for('index') }}" class="px-6 py-3 border-b border-slate-200 hover:bg-slate-100">Home</a>
+      <a href="{{ url_for('about') }}" class="px-6 py-3 border-b border-slate-200 hover:bg-slate-100">About</a>
+      <a href="{{ url_for('contact') }}" class="px-6 py-3 border-b border-slate-200 bg-slate-100 font-semibold">Contact</a>
+      <a href="{{ url_for('privacy') }}" class="px-6 py-3 border-b border-slate-200 hover:bg-slate-100">Privacy</a>
+      <a href="https://github.com/premdev1234" target="_blank" class="px-6 py-3 hover:bg-slate-100">GitHub</a>
+    </div>
+  </header>
+
+  <!-- ✅ CONTACT SECTION -->
+  <section class="max-w-6xl mx-auto px-6 py-16">
+    <div class="text-center mb-12 reveal" data-reveal>
+      <h1 class="text-4xl font-extrabold mb-2">Let's Connect</h1>
+      <p class="text-slate-600">Have a question, collaboration idea, or hiring inquiry? I'd love to hear from you.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+      <!-- Contact Info -->
+      <div class="reveal" data-reveal>
+        <div class="bg-white rounded-xl p-6 card-glow">
+          <h2 class="text-lg font-semibold mb-3">Contact Information</h2>
+          <p class="text-slate-600 mb-4">Reach out directly using any of the following:</p>
+
+          <div class="space-y-3 text-sm">
+            <p class="flex items-center gap-3">
+              <i class="fas fa-envelope text-teal-500"></i>
+              <a href="mailto:dprem5966@gmail.com" class="text-teal-600 hover:underline">dprem5966@gmail.com</a>
+            </p>
+            <p class="flex items-center gap-3">
+              <i class="fab fa-linkedin text-blue-600"></i>
+              <a href="https://www.linkedin.com/in/prem-dev-4a2585186/" target="_blank" class="hover:underline">LinkedIn Profile</a>
+            </p>
+            <p class="flex items-center gap-3">
+              <i class="fab fa-github text-slate-700"></i>
+              <a href="https://github.com/premdev1234" target="_blank" class="hover:underline">GitHub Repositories</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contactForm" action="{{ url_for('contact') }}" method="POST" class="bg-white rounded-xl p-6 card-glow reveal" data-reveal>
+        <h2 class="text-lg font-semibold mb-3">Send a Message</h2>
+
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label for="name" class="text-sm text-slate-700">Full Name</label>
+            <input type="text" id="name" name="name" required class="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-teal-400 focus:outline-none" placeholder="Your name">
+          </div>
+
+          <div>
+            <label for="email" class="text-sm text-slate-700">Email Address</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-teal-400 focus:outline-none" placeholder="you@example.com">
+          </div>
+
+          <div>
+            <label for="message" class="text-sm text-slate-700">Message</label>
+            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-2 border rounded-md focus:ring-2 focus:ring-teal-400 focus:outline-none" placeholder="Your message here..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="mt-4 px-5 py-3 bg-teal-500 text-white font-medium rounded-lg hover:scale-105 transition w-full">
+          Send Message
+        </button>
+
+        <p id="formMessage" class="mt-4 text-center text-sm text-slate-600 hidden"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ✅ FOOTER -->
+  <footer>
+    {% include 'partials/footer.html' %}
+  </footer>
+
+  <!-- ✅ SCRIPTS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Simulate form feedback (for front-end only)
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMessage');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.classList.remove('hidden');
+      msg.textContent = 'Sending message...';
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, { method: 'POST', body: formData });
+        if (response.ok) {
+          msg.textContent = '✅ Message sent successfully!';
+          msg.classList.add('text-teal-600');
+          form.reset();
+        } else {
+          msg.textContent = '❌ There was an issue sending your message.';
+          msg.classList.add('text-rose-600');
+        }
+      } catch {
+        msg.textContent = '⚠️ Network error. Please try again.';
+        msg.classList.add('text-rose-600');
+      }
+    });
+  </script>
+</body>
+</html>
